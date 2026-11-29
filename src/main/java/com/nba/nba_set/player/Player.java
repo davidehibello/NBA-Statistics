@@ -6,82 +6,82 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity  //Indicates that the class is a JPA Entity; means that the class will be mapped to a table in the database
-@Table(name="player_stats") //
+@Table(name="player_statistics") //
 public class Player {
     @Id  //sets this as our primary key
     @Column(name = "player_id", unique = true) //Tells springboot where to find this in our Postgres database
     private Integer player_id;
-    private String name;
+    private String player_name;
     private Integer rank;
     private Integer team_id;
     private String team;
-    private Integer GP;
-    private Integer MIN;
-    private Integer FGM;
-    private Integer FGA;
-    private Double FG_PCT;
-    private Integer FG3M;
-    private Integer FG3A;
-    private Double FG3_PCT;
-    private Integer FTM;
-    private Integer FTA;
-    private Double FT_PCT;
-    private Integer OREB;
-    private Integer DREB;
-    private Integer REB;
-    private Integer AST;
-    private Integer STL;
-    private Integer BLK;
-    private Integer TOV;
-    private Integer PF;
-    private Integer PTS;
-    private Integer EFF;
-    private Double AST_TOV;
-    private Double STL_TOV;
+    private Integer games_played;
+    private Integer minutes_played;
+    private Integer field_goals_made;
+    private Integer field_goal_attempts;
+    private Double field_goal_percentage;
+    private Integer three_point_field_goal_made;
+    private Integer three_point_field_goal_attempted;
+    private Double three_point_field_goal_percentage;
+    private Integer free_throws_made;
+    private Integer free_throws_attempted;
+    private Double free_throws_percentage;
+    private Integer offensive_rebound;
+    private Integer defensive_rebound;
+    private Integer rebounds;
+    private Integer assists;
+    private Integer steals;
+    private Integer blocks;
+    private Integer turnovers;
+    private Integer personal_fouls;
+    private Integer points_scored;
+    private Integer efficiency;
+    private Double ast_tov_ratio;
+    private Double stl_tov_ratio;
 
     public Player() {
 
     }
 
     public Player(
-            Integer player_id, String name, Integer rank, Integer team_id, String team,
-            Integer GP, Integer MIN, Integer FGM, Integer FGA, Double FG_PCT,
-            Integer FG3M, Integer FG3A, Double FG3_PCT, Integer FTM, Integer FTA,
-            Double FT_PCT, Integer OREB, Integer DREB, Integer REB, Integer AST,
-            Integer STL, Integer BLK, Integer TOV, Integer PF, Integer PTS,
-            Integer EFF, Double AST_TOV, Double STL_TOV) {
+            Integer player_id, String player_name, Integer rank, Integer team_id, String team,
+            Integer games_played, Integer minutes_played, Integer field_goals_made, Integer field_goal_attempts, Double field_goal_percentage,
+            Integer three_point_field_goal_made, Integer three_point_field_goal_attempted, Double three_point_field_goal_percentage, Integer free_throws_made, Integer free_throws_attempted,
+            Double free_throws_percentage, Integer offensive_rebound, Integer defensive_rebound, Integer rebounds, Integer assists,
+            Integer steals, Integer blocks, Integer turnovers, Integer personal_fouls, Integer points_scored,
+            Integer efficiency, Double ast_tov_ratio, Double stl_tov_ratio) {
         this.player_id = player_id;
-        this.name = name;
+        this.player_name = player_name;
         this.rank = rank;
         this.team_id = team_id;
         this.team = team;
-        this.GP = GP;
-        this.MIN = MIN;
-        this.FGM = FGM;
-        this.FGA = FGA;
-        this.FG_PCT = FG_PCT;
-        this.FG3M = FG3M;
-        this.FG3A = FG3A;
-        this.FG3_PCT = FG3_PCT;
-        this.FTM = FTM;
-        this.FTA = FTA;
-        this.FT_PCT = FT_PCT;
-        this.OREB = OREB;
-        this.DREB = DREB;
-        this.REB = REB;
-        this.AST = AST;
-        this.STL = STL;
-        this.BLK = BLK;
-        this.TOV = TOV;
-        this.PF = PF;
-        this.PTS = PTS;
-        this.EFF = EFF;
-        this.AST_TOV = AST_TOV;
-        this.STL_TOV = STL_TOV;
+        this.games_played = games_played;
+        this.minutes_played = minutes_played;
+        this.field_goals_made = field_goals_made;
+        this.field_goal_attempts = field_goal_attempts;
+        this.field_goal_percentage = field_goal_percentage;
+        this.three_point_field_goal_made = three_point_field_goal_made;
+        this.three_point_field_goal_attempted = three_point_field_goal_attempted;
+        this.three_point_field_goal_percentage = three_point_field_goal_percentage;
+        this.free_throws_made = free_throws_made;
+        this.free_throws_attempted = free_throws_attempted;
+        this.free_throws_percentage = free_throws_percentage;
+        this.offensive_rebound = offensive_rebound;
+        this.defensive_rebound = defensive_rebound;
+        this.rebounds = rebounds;
+        this.assists = assists;
+        this.steals = steals;
+        this.blocks = blocks;
+        this.turnovers = turnovers;
+        this.personal_fouls = personal_fouls;
+        this.points_scored = points_scored;
+        this.efficiency = efficiency;
+        this.ast_tov_ratio = ast_tov_ratio;
+        this.stl_tov_ratio = stl_tov_ratio;
     }
 
-    public Player(String name) {
-        this.name = name;
+    public Player(String player_name) {
+        this.player_name = player_name;
     }
 
     public Integer getPlayer_id() {
@@ -93,11 +93,11 @@ public class Player {
     }
 
     public String getName() {
-        return name;
+        return player_name;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setName(String player_name) {
+        this.player_name = player_name;
     }
 
     public Integer getRank() {
@@ -124,188 +124,188 @@ public class Player {
         this.team = team;
     }
 
-    public Integer getGP() {
-        return GP;
+    public Integer getGames_played() {
+        return games_played;
     }
 
-    public void setGP(Integer GP) {
-        this.GP = GP;
+    public void setGames_played(Integer games_played) {
+        this.games_played = games_played;
     }
 
-    public Integer getMIN() {
-        return MIN;
+    public Integer getMinutes_played() {
+        return minutes_played;
     }
 
-    public void setMIN(Integer MIN) {
-        this.MIN = MIN;
+    public void setMinutes_played(Integer minutes_played) {
+        this.minutes_played = minutes_played;
     }
 
-    public Integer getFGM() {
-        return FGM;
+    public Integer getField_goals_made() {
+        return field_goals_made;
     }
 
-    public void setFGM(Integer FGM) {
-        this.FGM = FGM;
+    public void setField_goals_made(Integer field_goals_made) {
+        this.field_goals_made = field_goals_made;
     }
 
-    public Integer getFGA() {
-        return FGA;
+    public Integer getField_goal_attempts() {
+        return field_goal_attempts;
     }
 
-    public void setFGA(Integer FGA) {
-        this.FGA = FGA;
+    public void setField_goal_attempts(Integer field_goal_attempts) {
+        this.field_goal_attempts = field_goal_attempts;
     }
 
-    public Double getFG_PCT() {
-        return FG_PCT;
+    public Double getField_goal_percentage() {
+        return field_goal_percentage;
     }
 
-    public void setFG_PCT(Double FG_PCT) {
-        this.FG_PCT = FG_PCT;
+    public void setField_goal_percentage(Double field_goal_percentage) {
+        this.field_goal_percentage = field_goal_percentage;
     }
 
-    public Integer getFG3M() {
-        return FG3M;
+    public Integer getThree_point_field_goal_made() {
+        return three_point_field_goal_made;
     }
 
-    public void setFG3M(Integer FG3M) {
-        this.FG3M = FG3M;
+    public void setThree_point_field_goal_made(Integer three_point_field_goal_made) {
+        this.three_point_field_goal_made = three_point_field_goal_made;
     }
 
-    public Integer getFG3A() {
-        return FG3A;
+    public Integer getThree_point_field_goal_attempted() {
+        return three_point_field_goal_attempted;
     }
 
-    public void setFG3A(Integer FG3A) {
-        this.FG3A = FG3A;
+    public void setThree_point_field_goal_attempted(Integer three_point_field_goal_attempted) {
+        this.three_point_field_goal_attempted = three_point_field_goal_attempted;
     }
 
-    public Double getFG3_PCT() {
-        return FG3_PCT;
+    public Double getThree_point_field_goal_percentage() {
+        return three_point_field_goal_percentage;
     }
 
-    public void setFG3_PCT(Double FG3_PCT) {
-        this.FG3_PCT = FG3_PCT;
+    public void setThree_point_field_goal_percentage(Double three_point_field_goal_percentage) {
+        this.three_point_field_goal_percentage = three_point_field_goal_percentage;
     }
 
-    public Integer getFTM() {
-        return FTM;
+    public Integer getFree_throws_made() {
+        return free_throws_made;
     }
 
-    public void setFTM(Integer FTM) {
-        this.FTM = FTM;
+    public void setFree_throws_made(Integer free_throws_made) {
+        this.free_throws_made = free_throws_made;
     }
 
-    public Integer getFTA() {
-        return FTA;
+    public Integer getFree_throws_attempted() {
+        return free_throws_attempted;
     }
 
-    public void setFTA(Integer FTA) {
-        this.FTA = FTA;
+    public void setFree_throws_attempted(Integer free_throws_attempted) {
+        this.free_throws_attempted = free_throws_attempted;
     }
 
-    public Double getFT_PCT() {
-        return FT_PCT;
+    public Double getFree_throws_percentage() {
+        return free_throws_percentage;
     }
 
-    public void setFT_PCT(Double FT_PCT) {
-        this.FT_PCT = FT_PCT;
+    public void setFree_throws_percentage(Double free_throws_percentage) {
+        this.free_throws_percentage = free_throws_percentage;
     }
 
-    public Integer getOREB() {
-        return OREB;
+    public Integer getOffensive_rebound() {
+        return offensive_rebound;
     }
 
-    public void setOREB(Integer OREB) {
-        this.OREB = OREB;
+    public void setOffensive_rebound(Integer offensive_rebound) {
+        this.offensive_rebound = offensive_rebound;
     }
 
-    public Integer getDREB() {
-        return DREB;
+    public Integer getDefensive_rebound() {
+        return defensive_rebound;
     }
 
-    public void setDREB(Integer DREB) {
-        this.DREB = DREB;
+    public void setDefensive_rebound(Integer defensive_rebound) {
+        this.defensive_rebound = defensive_rebound;
     }
 
-    public Integer getREB() {
-        return REB;
+    public Integer getRebounds() {
+        return rebounds;
     }
 
-    public void setREB(Integer REB) {
-        this.REB = REB;
+    public void setRebounds(Integer rebounds) {
+        this.rebounds = rebounds;
     }
 
-    public Integer getAST() {
-        return AST;
+    public Integer getAssists() {
+        return assists;
     }
 
-    public void setAST(Integer AST) {
-        this.AST = AST;
+    public void setAssists(Integer assists) {
+        this.assists = assists;
     }
 
-    public Integer getSTL() {
-        return STL;
+    public Integer getSteals() {
+        return steals;
     }
 
-    public void setSTL(Integer STL) {
-        this.STL = STL;
+    public void setSteals(Integer steals) {
+        this.steals = steals;
     }
 
-    public Integer getBLK() {
-        return BLK;
+    public Integer getBlocks() {
+        return blocks;
     }
 
-    public void setBLK(Integer BLK) {
-        this.BLK = BLK;
+    public void setBlocks(Integer blocks) {
+        this.blocks = blocks;
     }
 
-    public Integer getTOV() {
-        return TOV;
+    public Integer getTurnovers() {
+        return turnovers;
     }
 
-    public void setTOV(Integer TOV) {
-        this.TOV = TOV;
+    public void setTurnovers(Integer turnovers) {
+        this.turnovers = turnovers;
     }
 
-    public Integer getPF() {
-        return PF;
+    public Integer getPersonal_fouls() {
+        return personal_fouls;
     }
 
-    public void setPF(Integer PF) {
-        this.PF = PF;
+    public void setPersonal_fouls(Integer personal_fouls) {
+        this.personal_fouls = personal_fouls;
     }
 
-    public Integer getPTS() {
-        return PTS;
+    public Integer getPoints_scored() {
+        return points_scored;
     }
 
-    public void setPTS(Integer PTS) {
-        this.PTS = PTS;
+    public void setPoints_scored(Integer points_scored) {
+        this.points_scored = points_scored;
     }
 
-    public Integer getEFF() {
-        return EFF;
+    public Integer getEfficiency() {
+        return efficiency;
     }
 
-    public void setEFF(Integer EFF) {
-        this.EFF = EFF;
+    public void setEfficiency(Integer efficiency) {
+        this.efficiency = efficiency;
     }
 
-    public Double getAST_TOV() {
-        return AST_TOV;
+    public Double getAst_tov_ratio() {
+        return ast_tov_ratio;
     }
 
-    public void setAST_TOV(Double AST_TOV) {
-        this.AST_TOV = AST_TOV;
+    public void setAst_tov_ratio(Double ast_tov_ratio) {
+        this.ast_tov_ratio = ast_tov_ratio;
     }
 
-    public Double getSTL_TOV() {
-        return STL_TOV;
+    public Double getStl_tov_ratio() {
+        return stl_tov_ratio;
     }
 
-    public void setSTL_TOV(Double STL_TOV) {
-        this.STL_TOV = STL_TOV;
+    public void setStl_tov_ratio(Double stl_tov_ratio) {
+        this.stl_tov_ratio = stl_tov_ratio;
     }
 
 
