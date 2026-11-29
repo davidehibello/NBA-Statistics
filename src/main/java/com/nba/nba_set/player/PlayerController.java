@@ -29,11 +29,11 @@ public class PlayerController {
     @GetMapping
     public List<Player> getPlayers(
             @RequestParam(required = false) String team,
-            @RequestParam(required = false) String name) {
+            @RequestParam(required = false) String player_name) {
                 if (team != null) {
                     return playerService.getPlayersFromTeam(team);
-                } else if (name != null) {
-            return playerService.getPlayersByName(name);
+                } else if (player_name != null) {
+            return playerService.getPlayersByName(player_name);
                 }else {
             return playerService.getPlayers();
                 }
@@ -44,7 +44,7 @@ public class PlayerController {
         Player createdPlayer = playerService.addPlayer(player);
         return new ResponseEntity<>(createdPlayer, HttpStatus.CREATED);
     }
-
+        
     @PutMapping
     public ResponseEntity<Player> updatePlayer(@RequestBody Player updatedPlayer) {
         Player resultPlayer = playerService.updatePlayer(updatedPlayer);
